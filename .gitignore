@@ -1,0 +1,12 @@
+# Model files are distributed through GitHub Releases.
+*.[pP][tT][hH]
+*.[iI][nN][dD][eE][xX]
+*.zip
+
+# Local output and caches
+/output/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db

@@ -14,6 +14,8 @@
 
 直接ダウンロードできない場合は、[リリースページ](https://github.com/zjs49gctg5-cyber/Offzeroid/releases/tag/v0.0.0) の **Assets** から `offzeroid_singer.zip` を選んでください。「Code → Download ZIP」と「Source code (zip)」にはモデルが含まれません。
 
+ソースから使う場合は、配布用ZIPから `offzeroid_singer.pth` と `offzeroid_singer.index` の2ファイルを取り出し、このREADMEと同じ階層に置いてください。起動ファイルと `tool` フォルダはそのまま使えます。
+
 | やりたいこと                                 | 使うもの                               |
 | -------------------------------------------- | -------------------------------------- |
 | 元の歌い回しを活かして声を変える             | 第1章のApplio Desktopとモデル          |

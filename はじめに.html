@@ -1,0 +1,317 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>オフゼロイドの使い方</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#19283d;font:16px/1.86 system-ui,"Hiragino Sans","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{max-width:960px;background:white;margin:auto;padding:clamp(18px,6vw,70px)}
+h1{font-size:clamp(22px,3vw,32px);margin:0 0 22px;line-height:1.45}
+h2{margin:2.5em 0 1em;padding:12px 18px;font-size:21px;background:#14284a;color:white;border-radius:8px}
+h3{font-size:18px;border-bottom:2px solid #bde1df;padding-bottom:.45em;margin-top:2em}
+a{color:#005ab6;text-underline-offset:4px}a:hover{color:#054942}li{margin-bottom:.65em}ol,ul{padding-left:1.5em}
+div,pre{overflow:auto}table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}td,th{padding:10px 14px;border:1px solid #d1dae7;text-align:left}th{background:#e4f3f0}
+tr:nth-child(even){background:#f6f9fc}code{background:#eef2f7;padding:2px 4px}pre{padding:16px;color:#fff;background:#182b48;border-radius:6px}pre code{background:none}strong{color:#103e56}a[href*="releases/download"]{font-weight:bold}
+@media print{main{padding:0}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}pre{white-space:pre-wrap}}
+</style><main><h1>offzeroid_singer ｜ オフゼロイドの使い方</h1>
+<p><strong>初めての方は、第1章だけで声を変換できます。</strong> 無料アプリ「Applio Desktop」の画面で操作します。Pythonのインストールやコマンド入力は不要です。</p>
+<p>歌い方の癖や息継ぎまで調整したい方は、第1章で一度声を試してから、第2章に進んでください。</p>
+<h2>ご利用にあたって</h2>
+<p><strong>本モデル、同梱ツール、音声素材などの配布物一式、および生成した音声やそれを使った作品の取り扱いは、すべて利用者ご自身の責任で行ってください。</strong></p>
+<p>ダウンロード、インストール、使用、改変、公開、再配布など、すべての行為が対象です。使用する素材の利用条件や第三者の権利を事前に確認してください。この注意書きは、改変や再配布を許可するものではありません。</p>
+<h2>1. アプリで声を変換する</h2>
+<h3>① 配布用ZIPを展開する</h3>
+<ul>
+<li><strong>Windows</strong>　<code>offzeroid_singer.zip</code> を右クリックし、「すべて展開」→「展開」を選びます。</li>
+<li><strong>Mac</strong>　<code>offzeroid_singer.zip</code> をダブルクリックします。すでにフォルダができていたら、そのまま開きます。</li>
+</ul>
+<p>展開したフォルダの中に、次の2つがあることを確認してください。あとでアプリから選ぶので、フォルダを開いておくと便利です。</p>
+<ul>
+<li><code>offzeroid_singer.pth</code>　声のモデル本体</li>
+<li><code>offzeroid_singer.index</code>　声の特徴を補うデータ</li>
+</ul>
+<p>この2つはダブルクリックしてもアプリは起動しません。同梱の <code>start_windows.bat</code> と <code>start_mac.command</code> は第2章で使います。</p>
+<h3>② Applio Desktopをダウンロードする</h3>
+<p><strong><a href="https://applio.org/download/">Applioの公式ダウンロードページを開く</a></strong></p>
+<p>リンクを押せない場合は、ブラウザのアドレス欄に次のURLをコピーしてください。</p>
+<p>https://applio.org/download/</p>
+<p>「Applio Desktop」を選び、お使いのパソコンに合うファイルを1つだけダウンロードします。下のリンクからは公式配布版 v1.1.1 を直接ダウンロードできます。最新版が必要な場合やリンクが開かない場合は、上の公式ページを使ってください。</p>
+<div><table>
+<thead>
+<tr>
+<th>お使いのパソコン</th>
+<th>公式ページで選ぶもの</th>
+<th>直接ダウンロード</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 10・11（64ビット、x64）</td>
+<td>Windows → Download (.exe)</td>
+<td><a href="https://github.com/IAHispano/Applio-App/releases/download/v1.1.1/Applio_1.1.1_x64-setup.exe">Windows版を入手</a></td>
+</tr>
+<tr>
+<td>Mac（M1、M2、M3、M4など）</td>
+<td>macOS → Download → Apple Silicon (arm64)</td>
+<td><a href="https://github.com/IAHispano/Applio-App/releases/download/v1.1.1/Applio_1.1.1_aarch64.dmg">Apple製チップ搭載Mac版を入手</a></td>
+</tr>
+<tr>
+<td>Mac（Intel）</td>
+<td>macOS → Download → Intel Mac (x64)</td>
+<td><a href="https://github.com/IAHispano/Applio-App/releases/download/v1.1.1/Applio_1.1.1_x64.dmg">Intel Mac版を入手</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Macの種類が分からない場合は、画面左上のAppleメニューから「このMacについて」を開いてください。「チップ」にApple Mシリーズが表示されたらApple製チップ搭載Mac版、「プロセッサ」にIntelと表示されたらIntel Mac版です。Mac版はmacOS 12以降が対象です。</p>
+<h3>③ アプリをインストールして起動する</h3>
+<ul>
+<li><strong>Windows</strong>　ダウンロードした <code>.exe</code> を開き、画面の案内に沿ってインストールします。インストール先は自分がファイルを保存できる場所を選びます。完了したらスタートメニューから「Applio」を起動します。</li>
+<li><strong>Mac</strong>　ダウンロードした <code>.dmg</code> を開き、Applioを「アプリケーション」フォルダにドラッグします。Finderの「アプリケーション」からApplioを起動します。</li>
+</ul>
+<p>初回は利用条件を確認し、インターネットに接続したまま自動セットアップの完了を待ちます。必要なファイルの取得中はアプリを閉じずにお待ちください。途中で失敗した場合は、エラー内容を確認し、表示されていれば「Install / Repair」で再試行できます。</p>
+<p><a href="https://docs.applio.org/getting-started/installation/">画像付きの公式インストールガイド（英語）</a></p>
+<h3>④ オフゼロイドの声を登録する</h3>
+<ol>
+<li>左側の <strong>Models</strong> を開き、<strong>Download Models</strong> を選びます。</li>
+<li><strong>Upload Model Files</strong> のファイル選択欄で、①のフォルダから <code>offzeroid_singer.pth</code> を選び、<strong>Save File</strong> を押します。</li>
+<li>保存が終わったら、同じ手順で <code>offzeroid_singer.index</code> も保存します。</li>
+<li><strong>Model Library</strong> に戻って一覧を更新します。<strong>offzeroid_singer</strong> が表示されたら登録完了です。<strong>Use</strong> が表示されていれば、そこから変換画面を開けます。</li>
+</ol>
+<p>ZIPは展開した状態で使います。URLを貼る「Download from Link」の欄は使いません。</p>
+<p><a href="https://docs.applio.org/getting-started/installing-inference-models/">画像付きの公式モデル登録ガイド（英語）</a></p>
+<h3>⑤ まず10〜20秒の声で試す</h3>
+<p>スマホなどで自分の話し声や歌声を録音したものでも試せます。初回は、伴奏のない短いWAVファイルがおすすめです。</p>
+<ol>
+<li><strong>Convert Audio</strong>（音声変換）を開き、1ファイルを変換するモードを選びます。バージョンによっては <strong>Inference</strong> と表示されます。</li>
+<li><strong>Model</strong> で <code>offzeroid_singer.pth</code>、<strong>Index</strong> で <code>offzeroid_singer.index</code> を選びます。自動で選ばれている場合は、名前を確認するだけで大丈夫です。</li>
+<li>入力欄に変換したい音声をドラッグするか、ファイル選択ボタンで開きます。</li>
+<li><strong>Pitch</strong> は話し声や低めの仮歌なら <code>0</code>、高い仮歌を1オクターブ下げるなら <code>-12</code> にします。出力形式は <strong>WAV</strong> を選びます。</li>
+<li>変換開始ボタンを一度押し、処理が終わるまで待ちます。結果の再生ボタンで聴いて、ダウンロードボタンから保存します。</li>
+</ol>
+<p><strong>声が変わっていれば成功です。</strong> 同じ設定でフル尺のボーカルを変換できます。歌い方の追加調整が不要なら、第2章の準備は不要です。</p>
+<p><a href="https://docs.applio.org/getting-started/inference/">画像付きの公式変換ガイド（英語）</a></p>
+<h3>⑥ 曲に合わせる</h3>
+<p>伴奏入りの曲は、Applioの <strong>Audio Separator</strong> で歌声と伴奏に分けます。歌声（Vocals）だけを⑤で変換し、伴奏（Instrumental）は取っておきます。歌詞やMIDIしかない場合は、歌声合成ソフトなどで先に仮歌を作ってください。</p>
+<p>音声編集ソフトで変換後の歌声と伴奏を別々のトラックに置き、先頭をそろえます。元の歌声をミュートして再生し、音量を調整して書き出します。歌声を1オクターブ下げた場合も、伴奏はそのまま使えます。</p>
+<h3>音質を調整したいときの目安</h3>
+<div><table>
+<thead>
+<tr>
+<th>設定</th>
+<th>おすすめの値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F0 Method（音程の検出）</td>
+<td>RMVPE</td>
+</tr>
+<tr>
+<td>Embedder（声の特徴の抽出）</td>
+<td>ContentVec</td>
+</tr>
+<tr>
+<td>Index Rate</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Protect</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Volume Envelope</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>Speaker ID</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Autotune / Proposed Pitch / Formant Shifting / Cleanup</td>
+<td>すべてオフ</td>
+</tr>
+</tbody>
+</table></div>
+<p>アプリはモデルごとに設定を記憶することがあります。別のモデルから切り替えたら、特にPitchとIndexを確認してください。</p>
+<h2>2. 歌い方やブレスを調整する（オプション）</h2>
+<p>同梱ツールは第1章のアプリとは別に動きます。歌い出しや語尾を少し崩したり、サ行の音や息継ぎを本人の録音から加えたりできます。声の変換も同時に行うので、入力には<strong>変換する前のボーカル</strong>を使ってください。</p>
+<h3>① ツール用のApplioを用意する</h3>
+<p>このツールには、パソコン上で直接動かせるApplioのプログラム一式が必要です。第1章のアプリをインストールした方も、ツールを初めて使うときは以下の準備を行ってください。</p>
+<ol>
+<li><strong><a href="https://github.com/IAHispano/Applio/archive/a8e5ad43c4c47f6251b696740bb4c1e64410a65d.zip">歌い方変換ツール用のApplioをZIPでダウンロード</a></strong> を押します。このツールで動作確認したバージョンです。</li>
+<li>ダウンロードした <code>Applio-a8e5ad…zip</code> を第1章と同じ方法で展開します。</li>
+<li>展開したフォルダの中を開き、<code>core.py</code>、<code>requirements-engine.txt</code>、<code>rvc</code> が並んでいる場所を探します。二重にフォルダができている場合は、内側のフォルダを使います。</li>
+<li>この3つが直接入っているフォルダの名前を <code>Applio</code> に変更します。元の配布フォルダ <code>offzeroid_singer</code> の隣に置きます。</li>
+</ol>
+<pre><code class="language-text">作業フォルダ/
+├── Applio/
+│   ├── core.py
+│   ├── rvc/
+│   └── requirements-engine.txt
+└── offzeroid_singer/
+    ├── README.md
+    ├── offzeroid_singer.pth
+    ├── offzeroid_singer.index
+    ├── start_windows.bat
+    ├── start_mac.command
+    └── tool/
+</code></pre>
+<h3>② 初回だけ必要なセットアップ</h3>
+<p><a href="https://docs.astral.sh/uv/getting-started/installation/">uvの公式インストール手順</a> を開き、自分のOSに合う方法でuvをインストールします。uvはPythonと変換用の部品を用意するツールです。インストール後はターミナルを開き直してください。</p>
+<p>以下は、お使いのOSの手順だけを実行します。インターネットに接続したまま、1行ずつ貼り付け、Enterを押して処理が終わるまで待ちます。</p>
+<p><strong>Windows（PowerShell）</strong></p>
+<p>エクスプローラーで <code>core.py</code> が見えるフォルダを開きます。上部のアドレス欄に <code>powershell</code> と入力してEnterを押します。</p>
+<pre><code class="language-powershell">uv venv .venv --python 3.12
+uv pip install --python .venv\Scripts\python.exe -r requirements-engine.txt
+.\.venv\Scripts\python.exe core.py prerequisites --no-pretraineds-hifigan --models --no-exe
+</code></pre>
+<p>Applio付属のインストーラーで env を作成済みなら、上の最後の行の Python を <code>.\env\python.exe</code> に読み替えてください。</p>
+<p><strong>Mac（ターミナル）</strong></p>
+<p>「ターミナル」を起動し、<code>cd</code> と半角スペースを入力します。Finderから <code>Applio</code> フォルダをターミナルにドラッグし、Returnを押します。</p>
+<pre><code class="language-bash">uv venv .venv --python 3.12
+uv pip install --python .venv/bin/python -r requirements-engine.txt
+.venv/bin/python core.py prerequisites --no-pretraineds-hifigan --models --no-exe
+</code></pre>
+<p>ツールはApplioのRMVPEとContentVecを使用します。PCM WAVはそのまま読み込めます。FFmpegがあれば、一部の読み込めない形式を自動でWAVに変換します。Rubber Bandがあればタイミング調整に使い、なければ内蔵処理を使います。環境によって仕上がりに少し差が出ます。</p>
+<h3>③ 起動して保存する</h3>
+<ul>
+<li><strong>Windows</strong>　ボーカルWAVを <code>start_windows.bat</code> にドラッグ＆ドロップします。ダブルクリックした場合は音源のパスを入力します。Applioの場所を聞かれたら、core.py を含むフォルダのパスを入力してください。</li>
+<li><strong>macOS</strong>　<code>start_mac.command</code> をダブルクリックし、ボーカルWAVを選びます。Applioの場所を聞かれたら、core.py を含むフォルダを選びます。実行権限がない場合は内容を確認し、展開した offzeroid_singer フォルダで <code>bash start_mac.command</code> を実行できます。</li>
+</ul>
+<p>4項目を順に半角数字で入力します。空欄でEnterを押すと初期値になります。最後に表示される保存先を開いてください。</p>
+<div><table>
+<thead>
+<tr>
+<th>出力</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>output/曲名_日時/Original.wav</strong></td>
+<td>伴奏に合わせる最終ボーカル</td>
+</tr>
+<tr>
+<td>pitch.wav</td>
+<td>声質と音程を変換した段階。リズム、子音、息を追加する前の確認用</td>
+</tr>
+<tr>
+<td>input.wav</td>
+<td>読み込み用のモノラル音源</td>
+</tr>
+</tbody>
+</table></div>
+<p>音声編集ソフトで伴奏と Original.wav の先頭をそろえ、元の歌声をミュートします。歌声を1オクターブ下げた場合も伴奏は元のまま使えます。</p>
+<h2>3. 調整例</h2>
+<div><table>
+<thead>
+<tr>
+<th>入力順</th>
+<th style="text-align: right;">初期値</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 移調</td>
+<td style="text-align: right;">-12</td>
+<td>-24〜24の整数。0で元の高さ、-12で1オクターブ下</td>
+</tr>
+<tr>
+<td>② 崩し方</td>
+<td style="text-align: right;">0.45</td>
+<td>0〜1.5。歌い出し、語尾、持続音の揺れ、リズムと強弱をまとめて調整</td>
+</tr>
+<tr>
+<td>③ サ行・シ音</td>
+<td style="text-align: right;">0.7</td>
+<td>0〜1。サ行や語尾の「スー」に本人の子音を混ぜる量</td>
+</tr>
+<tr>
+<td>④ 息継ぎ</td>
+<td style="text-align: right;">0.65</td>
+<td>0〜1.5。フレーズの直前に追加する息の音量</td>
+</tr>
+</tbody>
+</table></div>
+<div><table>
+<thead>
+<tr>
+<th>使い分け</th>
+<th style="text-align: right;">移調</th>
+<th style="text-align: right;">崩し方</th>
+<th style="text-align: right;">サ行・シ音</th>
+<th style="text-align: right;">息継ぎ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控えめな歌い回し</td>
+<td style="text-align: right;">-12</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+<tr>
+<td>子音と息だけ追加</td>
+<td style="text-align: right;">-12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+<tr>
+<td>カラオケの癖を強める</td>
+<td style="text-align: right;">-12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.8</td>
+</tr>
+<tr>
+<td>低い声の曲</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>崩し方、サ行・シ音、息継ぎは個別に0でオフにできます。元の仮歌に含まれる息や音程の揺れは残ります。子音は音の特徴から推定するため、別の音に反応することがあります。息は歌の合間に十分な静けさがあるときだけ追加します。</p>
+<h2>4. 困ったとき</h2>
+<div><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>対処</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Format not recognised</td>
+<td>PCM WAVに書き出してから読み込みます。拡張子の変更だけでは変換されません</td>
+</tr>
+<tr>
+<td>Applio Python environment not found</td>
+<td>Applio直下の env または .venv とフォルダ構成を確認します</td>
+</tr>
+<tr>
+<td>rmvpe.pt や ContentVec が見つからない</td>
+<td>初回準備の prerequisites を、ツールが使うApplio環境で実行します</td>
+</tr>
+<tr>
+<td>間奏で声が出る</td>
+<td>ボーカルに残った楽器音をミュートし、長さを変えずに再変換します</td>
+</tr>
+<tr>
+<td>音程が飛ぶ</td>
+<td>崩し方を0にして確認し、ハモリを分離した主旋律だけで試します</td>
+</tr>
+<tr>
+<td>サ行が強すぎる</td>
+<td>サ行・シ音を0.3程度に下げます。必要なら息継ぎも下げます</td>
+</tr>
+<tr>
+<td>ブレスが入らない</td>
+<td>短い間や残響の多い場所では追加されません。音量を上げても回数は増えません</td>
+</tr>
+</tbody>
+</table></div>
+<h2>配布物について</h2>
+<p>モデル仕様はRVC v2、40 kHz、HiFi-GAN、1話者、230エポックです。</p>
+<p>変換した音声を公開するときは、AIによる歌声変換だと分かる表記をおすすめします。使用する楽曲や音源の利用条件もご確認ください。</p>
+<p>動作確認環境はApple Silicon搭載Mac、Python 3.12、上記のApplioです。Windows用起動ファイルも同梱しています。Windows実機では未検証です。</p></main></html>
